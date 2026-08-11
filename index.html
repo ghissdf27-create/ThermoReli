@@ -6,23 +6,6 @@
 <title>ThermoReli | 열전소자 정밀 측정 및 글로벌 표준 검증 인증 플랫폼</title>
 <meta name="description" content="ThermoReli는 열전소자 성능·신뢰성 평가부터 ZT 계수, 가중 이동도 비(Weighted Mobility Ratio) 기반의 표준 인증 등급 시스템을 제공하는 기술 플랫폼입니다.">
 
-<!--
-  ============================================================
-  [NULL 콘텐츠 위치 안내 / PLACEHOLDER INDEX]
-  아래 태그를 코드 내에서 검색(Ctrl+F)하면 실제 콘텐츠를 채워야 할
-  위치를 모두 찾을 수 있습니다.
-
-  {{A}} — 회사/브랜드명 (타이틀, 로고, 본문, 푸터 등)
-  {{B}} — '산업설비' 분야 적용 요약 설명
-  {{C}} — 문의 이메일 주소
-  {{D}} — 문의 전화번호
-  {{E}} — 사업장 주소
-  {{F}} — 운영시간
-  {{G}} — 표준 가이드 다운로드 파일 URL/경로
-  {{H}} — 대표자명
-  ============================================================
--->
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -168,6 +151,45 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   opacity:.5;
 }
 
+/* Page Navigation Tabs */
+.page-nav-bar {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border-strong);
+  padding: 10px 0;
+  position: sticky;
+  top: var(--header-h);
+  z-index: 90;
+}
+.page-nav-container {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.page-tab {
+  padding: 8px 20px;
+  border-radius: var(--r-pill);
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-dim);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all .2s var(--ease);
+}
+.page-tab.active {
+  background: var(--cold-soft);
+  border-color: var(--cold);
+  color: #fff;
+}
+
+/* Page view control */
+.page-content {
+  display: none;
+}
+.page-content.active {
+  display: block;
+}
+
 /* ==================== BUTTONS ==================== */
 .btn{
   display:inline-flex;
@@ -258,7 +280,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   align-items:center;
   gap:2px;
 }
-.nav-desktop a{
+.nav-desktop a, .nav-desktop button{
   padding:10px 14px;
   font-size:14.5px;
   font-weight:600;
@@ -266,7 +288,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-radius:var(--r-sm);
   transition:color .2s, background .2s;
 }
-.nav-desktop a:hover{ color:var(--text); background:var(--surface-2); }
+.nav-desktop a:hover, .nav-desktop button:hover{ color:var(--text); background:var(--surface-2); }
 .header-actions{ display:flex; align-items:center; gap:10px; }
 .nav-toggle{
   display:none;
@@ -300,13 +322,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .mobile-drawer.is-open{
   opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0);
 }
-.mobile-drawer a{
+.mobile-drawer button{
   padding:16px 4px;
   font-size:20px;
   font-weight:700;
   font-family:var(--font-display);
   border-bottom:1px solid var(--border);
   color:var(--text);
+  text-align:left;
+  width:100%;
 }
 .mobile-drawer .header-actions{
   margin-top:24px;
@@ -316,7 +340,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* ==================== HERO ==================== */
 .hero{
-  padding-top:calc(var(--header-h) + clamp(56px,9vw,110px));
+  padding-top:clamp(40px,6vw,80px);
   padding-bottom:clamp(64px,9vw,110px);
   position:relative;
   background:
@@ -435,7 +459,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   white-space:nowrap;
 }
 
-/* ==================== SECTION 2: ZT COEFFICIENT & INTERACTIVE FORMULA ==================== */
+/* ==================== ZT COEFFICIENT & INTERACTIVE FORMULA ==================== */
 .zt-container{
   display:grid;
   grid-template-columns:1fr 1fr;
@@ -483,7 +507,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   border-color:var(--cold);
   color:var(--cold);
 }
-/* Tooltip CSS */
 .symbol-hover .tooltip{
   position:absolute;
   bottom:130%;
@@ -551,7 +574,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   width:20px; height:20px; color:var(--hot); flex:none; margin-top:2px;
 }
 
-/* ==================== SECTION 3: WEIGHTED MOBILITY RATIO TIMELINE ==================== */
+/* ==================== WEIGHTED MOBILITY RATIO TIMELINE ==================== */
 .process-timeline{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -596,7 +619,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   margin-top:20px;
 }
 
-/* ==================== SECTION 4: CARD FLIP INTERACTION ==================== */
+/* ==================== CARD FLIP INTERACTION ==================== */
 .flip-grid{
   display:grid;
   grid-template-columns:repeat(3,1fr);
@@ -773,35 +796,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 .industry-card h4{ font-size:15px; font-weight:700; margin-bottom:6px; }
 .industry-card p{ font-size:12px; color:var(--text-faint); line-height:1.5; }
 
-/* ==================== ABOUT & FINAL CTA ==================== */
-.about-strip{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-}
-.about-strip .lead{
-  max-width:560px;
-  font-family:var(--font-display);
-  font-size:clamp(18px,2.4vw,24px);
-  font-weight:700;
-  line-height:1.5;
-}
-.about-strip .lead b{
-  background:var(--gradient);
-  -webkit-background-clip:text; background-clip:text; color:transparent;
-}
-.cap-pills{ display:flex; flex-wrap:wrap; gap:10px; }
-.cap-pills .chip{
-  font-family:var(--font-mono);
-  font-size:12.5px;
-  padding:9px 16px;
-  border-radius:var(--r-pill);
-  border:1px solid var(--border-strong);
-  color:var(--text-dim);
-}
-
+/* ==================== CTA ==================== */
 .cta-band{
   text-align:center;
   background:
@@ -1021,16 +1016,15 @@ textarea{ min-height:120px; resize:vertical; }
 <!-- [Header] (네비게이션 바) -->
 <header class="site-header" id="site-header">
   <div class="container">
-    <a href="#top" class="brand">
+    <a href="javascript:switchPage('home')" class="brand">
       <span class="brand-mark" aria-hidden="true"></span>
       ThermoReli
     </a>
 
     <nav class="nav-desktop" aria-label="주 메뉴">
-      <a href="#top">Home</a>
-      <a href="#zt-info">Technology &amp; Standard</a>
-      <a href="#standard-service">Service</a>
-      <a href="#contact">Contact</a>
+      <button onclick="switchPage('home')">Home</button>
+      <button onclick="switchPage('parameter')">Parameter</button>
+      <button onclick="switchPage('contact')">Contact</button>
     </nav>
 
     <div class="header-actions">
@@ -1038,7 +1032,7 @@ textarea{ min-height:120px; resize:vertical; }
         <svg viewBox="0 0 24 24"><use href="#ic-download"/></svg>
         가이드 다운로드
       </a>
-      <a href="#contact" class="btn btn-primary btn-sm" data-inquiry="PoC 신청">PoC 문의</a>
+      <button onclick="switchPage('contact')" class="btn btn-primary btn-sm" data-inquiry="PoC 신청">PoC 문의</button>
       <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="메뉴 열기">
         <svg class="icon-menu" viewBox="0 0 24 24"><use href="#ic-menu"/></svg>
         <svg class="icon-close" viewBox="0 0 24 24"><use href="#ic-close"/></svg>
@@ -1048,459 +1042,527 @@ textarea{ min-height:120px; resize:vertical; }
 </header>
 
 <nav class="mobile-drawer" id="mobileDrawer" aria-label="모바일 메뉴">
-  <a href="#top">Home</a>
-  <a href="#zt-info">Technology &amp; Standard</a>
-  <a href="#standard-service">Service</a>
-  <a href="#contact">Contact</a>
+  <button onclick="switchPage('home')">Home</button>
+  <button onclick="switchPage('parameter')">Parameter</button>
+  <button onclick="switchPage('contact')">Contact</button>
   <div class="header-actions">
     <a href="{{G}}" class="btn btn-secondary" download>표준 가이드 다운로드</a>
-    <a href="#contact" class="btn btn-primary" data-inquiry="PoC 신청">PoC 문의하기</a>
+    <button onclick="switchPage('contact')" class="btn btn-primary" data-inquiry="PoC 신청">PoC 문의하기</button>
   </div>
 </nav>
 
+<!-- Page Selection Bar -->
+<div class="page-nav-bar">
+  <div class="container page-nav-container">
+    <button class="page-tab active" onclick="switchPage('home')">Home</button>
+    <button class="page-tab" onclick="switchPage('parameter')">Parameter</button>
+    <button class="page-tab" onclick="switchPage('contact')">Contact</button>
+  </div>
+</div>
+
 <main id="main">
 
-  <!-- [Section 1: Hero] (페이지 정체성 및 비전 제시) -->
-  <section class="hero" id="top">
-    <div class="container">
-      <div class="eyebrow">Category: Technology &amp; Standard</div>
-      <h1>
-        정밀한 측정, 신뢰할 수 있는 미래:<br>
-        <span class="grad">열전 소자의 가치를 결정하는 새로운 글로벌 검증 표준</span>
-      </h1>
-      <p class="lede">
-        ThermoReli는 파편화된 열전 성능 평가 방식을 표준화하여 ZT 계수와 가중 이동도 비(Weighted Mobility Ratio)의 기준을 바로잡습니다.
-      </p>
+  <!-- ==================== HOME ==================== -->
+  <div id="home" class="page-content active">
 
-      <div class="hero-ctas">
-        <!-- 버튼A: 표준 가이드 다운로드 -->
-        <a href="{{G}}" class="btn btn-primary" download>
-          <svg viewBox="0 0 24 24"><use href="#ic-download"/></svg>
-          버튼A: 표준 가이드 다운로드
-        </a>
-        <!-- 버튼B: 문의하기 (#contact) -->
-        <a href="#contact" class="btn btn-secondary">
-          버튼B: 문의하기 (#contact)
-        </a>
-      </div>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="eyebrow">Category: Technology &amp; Standard</div>
+        <h1>
+          정밀한 측정, 신뢰할 수 있는 미래:<br>
+          <span class="grad">열전 소자의 가치를 결정하는 새로운 글로벌 검증 표준</span>
+        </h1>
+        <p class="lede">
+          ThermoReli는 파편화된 열전 성능 평가 방식을 표준화하여 신뢰성 데이터와 통합 분석 솔루션을 제공합니다.
+        </p>
 
-      <div class="flowviz reveal">
-        <div class="flowviz-top">
-          <span><span class="dot">●</span> LIVE PIPELINE</span>
-          <span>ΔT SIGNAL → RELIABILITY SCORE</span>
+        <div class="hero-ctas">
+          <a href="{{G}}" class="btn btn-primary" download>
+            <svg viewBox="0 0 24 24"><use href="#ic-download"/></svg>
+            표준 가이드 다운로드
+          </a>
+          <button onclick="switchPage('contact')" class="btn btn-secondary">
+            문의하기
+          </button>
         </div>
-        <div class="flow-track">
-          <span class="carrier" aria-hidden="true"></span>
-          <div class="flow-node"><span class="pip"></span><span>열전소자</span></div>
-          <div class="flow-node"><span class="pip"></span><span>데이터</span></div>
-          <div class="flow-node"><span class="pip"></span><span>ZT / WMR AI 분석</span></div>
-          <div class="flow-node"><span class="pip"></span><span>표준 인증 등급</span></div>
+
+        <div class="flowviz reveal">
+          <div class="flowviz-top">
+            <span><span class="dot">●</span> LIVE PIPELINE</span>
+            <span>ΔT SIGNAL → RELIABILITY SCORE</span>
+          </div>
+          <div class="flow-track">
+            <span class="carrier" aria-hidden="true"></span>
+            <div class="flow-node"><span class="pip"></span><span>열전소자</span></div>
+            <div class="flow-node"><span class="pip"></span><span>데이터</span></div>
+            <div class="flow-node"><span class="pip"></span><span>AI / 신뢰성 분석</span></div>
+            <div class="flow-node"><span class="pip"></span><span>통합 평가 리포트</span></div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- [Section 2: ZT Info] (ZT 계수 핵심 설명 및 공식 입증) -->
-  <section class="section" id="zt-info">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="eyebrow">Section 2: ZT Coefficient</div>
-        <h2>“왜 열전 기술에서 ZT 계수가 최종 성적표인가?”</h2>
-        <p>
-          ZT 계수(Thermoelectric Figure of Merit)의 기초 개념과 최적 열전 성능 도달을 위한 3대 핵심 물리 법칙(제벡 효과, 펠티어 효과, 톰슨 효과)을 소개합니다.
+    <!-- Evaluation Scope -->
+    <section class="section" id="evaluation-scope">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Evaluation Scope</div>
+          <h2>무엇을 평가하고, 어디까지 지원하는가</h2>
+          <p>열전소자의 단원소시편(Leg) 수준부터 최종 모듈 및 시스템 단계까지 전 주기에 걸친 신뢰성 평가 체계를 구축합니다.</p>
+        </div>
+
+        <div class="grid-6 reveal" style="grid-template-columns: repeat(3, 1fr); gap: 20px;">
+          <div class="process-card">
+            <div class="process-num">SCOPE 01</div>
+            <h4>소재 및 단원소시편 (Leg)</h4>
+            <p>제벡 계수, 전기전도도, 열전도도의 정밀 동시 측정 및 미세구조 결함 분석을 통해 원천 소재의 잠재 성능을 검증합니다.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-num">SCOPE 02</div>
+            <h4>열전 모듈 (Module)</h4>
+            <p>접합부 열저항, 접합 내구성, 열사이클 열화 특성을 분석하고 발전/냉각 실증 가동 환경에서의 출력을 평가합니다.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-num">SCOPE 03</div>
+            <h4>시스템 패키지 (System)</h4>
+            <p>차량 폐열회수, 서버 냉각, 산업설비 등 실제 적용 환경에서의 에너지 효율 및 장기 신뢰성 수명을 종합 검증합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI & Big Data Analysis -->
+    <section class="section section--alt" id="ai-evaluation">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">AI &amp; Big Data Analysis</div>
+          <h2>AI·빅데이터 기반 통합 평가</h2>
+          <p>파편화된 실험 데이터를 AI 모델 기반으로 통합 분석하여 잔여 수명 예측 및 열화 메커니즘을 규명합니다.</p>
+        </div>
+
+        <div class="problem-rows reveal">
+          <div class="problem-row">
+            <span class="seg">개별 시험 방식</span><span class="arrow">→</span>
+            <span class="seg">데이터 분산</span><span class="arrow">→</span>
+            <span class="seg">결과 비교 어려움</span>
+          </div>
+          <div class="problem-row">
+            <span class="seg">반복시험 의존</span><span class="arrow">→</span>
+            <span class="seg">수명예측 한계</span><span class="arrow">→</span>
+            <span class="seg">상용화 지연</span>
+          </div>
+        </div>
+
+        <div class="timeline reveal" style="margin-top:40px;">
+          <div class="tl-step" data-step="01">
+            <h4>시험 / 센서 데이터 수집</h4>
+            <p>열전소자의 고온 열사이클 시험 결과와 정밀 센서 데이터를 실시간으로 수집 및 인덱싱합니다.</p>
+          </div>
+          <div class="tl-step" data-step="02">
+            <h4>AI 수명 예측 &amp; 이상 탐지</h4>
+            <p>열화 패턴 물리 모델 기반 AI 알고리즘을 통해 잔여 수명(RUL)을 예측하고 이상 징후를 조기에 감지합니다.</p>
+          </div>
+          <div class="tl-step" data-step="03">
+            <h4>표준 적합성 및 인증 대응</h4>
+            <p>분석 데이터 모듈화를 통해 글로벌 검증 표준 인증서 및 신뢰성 평가 보고서로 자동 연결합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Technologies -->
+    <section class="section" id="core-tech">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Core Technologies</div>
+          <h2>핵심 기술</h2>
+          <p>ThermoReli만의 독자적인 하드웨어 및 소프트웨어 검증 핵심 기술입니다.</p>
+        </div>
+
+        <div class="flip-grid reveal">
+          <div class="process-card">
+            <div class="process-num">TECH 01</div>
+            <h4>초정밀 다파라미터 측정</h4>
+            <p>고온 동시 정밀 측정 알고리즘을 적용하여 제벡 계수 및 전기전도도 측정의 측정 오차 범위를 3% 이내로 제어합니다.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-num">TECH 02</div>
+            <h4>열화 메커니즘 진단 AI</h4>
+            <p>가속 수명 시험(ALT) 데이터를 시뮬레이션하여 펠티어-제벡 가동 환경 중 열응력 및 상변화로 인한 성능 저하를 추적합니다.</p>
+          </div>
+          <div class="process-card">
+            <div class="process-num">TECH 03</div>
+            <h4>신뢰성 인증 데이터베이스</h4>
+            <p>글로벌 주요 소재/소자 라이브러리와 직접 연동되어 제품의 데이터 위변조 방지 및 검증 인장(Digital Seal)을 제공합니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industry Applications -->
+    <section class="section section--alt" id="industry">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Industry Applications</div>
+          <h2>산업별 적용</h2>
+          <p>자동차, 데이터센터, 반도체부터 산업설비까지 주요 적용 분야를 확충합니다.</p>
+        </div>
+
+        <div class="grid-6 reveal">
+          <article class="industry-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-car"/></svg></div>
+            <h4>자동차</h4>
+            <p>EV · 폐열 회수 · 열관리</p>
+          </article>
+          <article class="industry-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-server"/></svg></div>
+            <h4>데이터센터</h4>
+            <p>AI 서버 · GPU · 고집적 열관리</p>
+          </article>
+          <article class="industry-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-chip"/></svg></div>
+            <h4>반도체</h4>
+            <p>정밀 온도 제어 · 패키지</p>
+          </article>
+          <article class="industry-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-heart"/></svg></div>
+            <h4>헬스케어</h4>
+            <p>의료기기 · 정밀 온도제어</p>
+          </article>
+          <article class="industry-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-watch"/></svg></div>
+            <h4>웨어러블</h4>
+            <p>체열 발전 · 자가발전 · IoT</p>
+          </article>
+          <article class="industry-card">
+            <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-factory"/></svg></div>
+            <h4>산업설비</h4>
+            <p>산업 폐열</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== PARAMETER ==================== -->
+  <div id="parameter" class="page-content">
+
+    <!-- ZT Info -->
+    <section class="section" id="zt-info">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Parameter 01: ZT Coefficient</div>
+          <h2>“왜 열전 기술에서 ZT 계수가 최종 성적표인가?”</h2>
+          <p>
+            ZT 계수(Thermoelectric Figure of Merit)의 기초 개념과 최적 열전 성능 도달을 위한 3대 핵심 물리 법칙(제벡 효과, 펠티어 효과, 톰슨 효과)을 소개합니다.
+          </p>
+        </div>
+
+        <div class="zt-container">
+          <div class="zt-box reveal">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:12px;">[수식 및 물리 모델 그래픽]</h3>
+            <p style="font-size:13.5px; color:var(--text-dim);">* 마우스 호버 시 각 기호의 풍선 도움말(Tooltip)이 노출됩니다.</p>
+            
+            <div class="formula-card">
+              <div class="formula-display">
+                ZT = (
+                <span class="symbol-hover">S²<span class="tooltip">S: Seebeck Coefficient (제벡 계수)</span></span>
+                · 
+                <span class="symbol-hover">σ<span class="tooltip">σ: Electrical Conductivity (전기 전도도)</span></span>
+                / 
+                <span class="symbol-hover">κ<span class="tooltip">κ: Thermal Conductivity (열전도도)</span></span>
+                ) · 
+                <span class="symbol-hover">T<span class="tooltip">T: Absolute Temperature (절대 온도)</span></span>
+              </div>
+              <div class="formula-hint">ZT = (S² · σ / κ) · T</div>
+            </div>
+
+            <div class="physics-laws">
+              <div class="law-item">
+                <h5>제벡 효과</h5>
+                <p>Seebeck Effect</p>
+              </div>
+              <div class="law-item">
+                <h5>펠티어 효과</h5>
+                <p>Peltier Effect</p>
+              </div>
+              <div class="law-item">
+                <h5>톰슨 효과</h5>
+                <p>Thomson Effect</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="zt-box reveal">
+            <h3 style="font-size:18px; font-weight:700; margin-bottom:18px;">[기술 해설 및 핵심 지표]</h3>
+            <ul class="bullet-list">
+              <li>
+                <svg viewBox="0 0 24 24"><use href="#ic-check"/></svg>
+                <span><strong>상반된 물리적 관계 해소:</strong> 제벡 계수(S), 전기 전도도(σ), 열전도도(κ) 간의 트레이드오프 관계를 해소하고 최적 균형점을 포착합니다.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><use href="#ic-check"/></svg>
+                <span><strong>핵심 지표 달성 (ZT &gt; 1.5):</strong> 전기는 원활하게 흐르게 하고 열은 효과적으로 차단해야 진정한 고효율 성능이 발휘됩니다.</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24"><use href="#ic-check"/></svg>
+                <span><strong>글로벌 적용 기준:</strong> 폐열 회수 시스템 및 정밀 냉각 제어 효율성을 측정하는 절대적 검증 기준을 제시합니다.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Weighted Mobility Ratio Info -->
+    <section class="section section--alt" id="wmr-info">
+      <div class="grain" aria-hidden="true"></div>
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Parameter 02: Weighted Mobility Ratio</div>
+          <h2>“현재의 ZT를 넘어, 소재 자체의 '진짜 잠재력'을 드러냅니다”</h2>
+          <p>ZT의 한계(도핑 의존성)를 극복하여 캐리어 농도와 무관하게 소재 본연의 고유 한계를 정량 측정합니다.</p>
+        </div>
+
+        <div class="process-timeline reveal">
+          <div class="process-card">
+            <div class="process-num">(1) STEP 01</div>
+            <h4>도핑 한계 배제</h4>
+            <p>어떤 캐리어 농도 조건에서도 도핑 상태에 휘둘리지 않고 소재 고유의 성능 잠재력을 정량화합니다.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-num">(2) STEP 02</div>
+            <h4>격자 열전도도 분석</h4>
+            <p>소재 내부 격자(Lattice)의 본질적인 열전달 차단 능력을 정밀하게 분리·추출합니다.</p>
+          </div>
+
+          <div class="process-card">
+            <div class="process-num">(3) STEP 03</div>
+            <h4>고유 소재 비교</h4>
+            <p>다양한 조성과 임의의 제조 공정을 거친 소재들을 동일 선상에서 객관적으로 비교·평가합니다.</p>
+          </div>
+        </div>
+
+        <div class="banner-quote reveal">
+          “ZT가 완제품의 출력 속도라면, Weighted Mobility Ratio(가중 이동도 비)는 소재의 본질적인 마력(Horsepower)입니다.”
+        </div>
+      </div>
+    </section>
+
+    <!-- Standardization & Service -->
+    <section class="section" id="standard-service">
+      <div class="container">
+        <div class="section-head center reveal">
+          <div class="eyebrow">Standard &amp; Service</div>
+          <h2>“ThermoReli가 제안하는 업계 최초의 '표준 인증 등급' 시스템”</h2>
+          <p>각 카드에 마우스를 올려보세요(Card Flip). 카드가 뒤집히며 상세 수행 절차(Test Procedure)가 표시됩니다.</p>
+        </div>
+
+        <div class="flip-grid reveal">
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div>
+                  <div style="color:var(--cold); margin-bottom:12px;"><svg width="32" height="32" viewBox="0 0 24 24"><use href="#ic-gauge"/></svg></div>
+                  <h3>[카드1] 정밀 측정 서비스</h3>
+                  <p>- 오차 범위 3% 이내의 다파라미터 동시 측정<br>- 신뢰성 높은 장비 표준화 체계 구축</p>
+                </div>
+                <div class="flip-hint"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#ic-refresh"/></svg> Hover / Flip for procedure</div>
+              </div>
+              <div class="flip-card-back">
+                <div>
+                  <h4>Test Procedure (수행 절차)</h4>
+                  <ul>
+                    <li>시편 전처리 및 환경 챔버 셋팅</li>
+                    <li>제벡 계수/전기전도도 고온 동시 측정</li>
+                    <li>3차원 열확산율 및 오차 교정 알고리즘 적용</li>
+                  </ul>
+                </div>
+                <div style="font-size:12px; color:var(--text-faint);">Standard Code: TS-PROC-01</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div>
+                  <div style="color:var(--cold); margin-bottom:12px;"><svg width="32" height="32" viewBox="0 0 24 24"><use href="#ic-chip"/></svg></div>
+                  <h3>[카드2] 가중 이동도 분석</h3>
+                  <p>- 독자적인 이론 모델을 통한 고유 한계값 추정<br>- 도핑 최적화 맞춤 솔루션 제공</p>
+                </div>
+                <div class="flip-hint"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#ic-refresh"/></svg> Hover / Flip for procedure</div>
+              </div>
+              <div class="flip-card-back">
+                <div>
+                  <h4>Test Procedure (수행 절차)</h4>
+                  <ul>
+                    <li>단일 밴드/복합 밴드 전자구조 수치 해석</li>
+                    <li>캐리어 농도 독립형 Mobility 산출</li>
+                    <li>소재 한계 성능 시뮬레이션 보고서 작성</li>
+                  </ul>
+                </div>
+                <div style="font-size:12px; color:var(--text-faint);">Standard Code: TS-PROC-02</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div>
+                  <div style="color:var(--cold); margin-bottom:12px;"><svg width="32" height="32" viewBox="0 0 24 24"><use href="#ic-shield"/></svg></div>
+                  <h3>[카드3] 공인 검증 인증서 발행</h3>
+                  <p>- 최종 ZT 계수와 가중 이동도 비 등급표 포함<br>- 대외 신뢰도 인증 인장(Digital Seal) 제공</p>
+                </div>
+                <div class="flip-hint"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#ic-refresh"/></svg> Hover / Flip for procedure</div>
+              </div>
+              <div class="flip-card-back">
+                <div>
+                  <h4>Test Procedure (수행 절차)</h4>
+                  <ul>
+                    <li>원천 측정 데이터 위변조 검증 (Data Verification)</li>
+                    <li>글로벌 스탠다드 평가 등급(Grade A~S) 부여</li>
+                    <li>공인 기술 검증서 및 씰(Digital Seal) 발급</li>
+                  </ul>
+                </div>
+                <div style="font-size:12px; color:var(--text-faint);">Standard Code: TS-PROC-03</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ==================== CONTACT ==================== -->
+  <div id="contact" class="page-content">
+
+    <!-- CTA Band -->
+    <section class="section cta-band">
+      <div class="container">
+        <div class="eyebrow reveal">Call To Action</div>
+        <h2 class="reveal">“귀사의 열전 소자, 글로벌 스탠다드로 입증받을 준비가 되셨습니까?”</h2>
+        <p class="reveal">
+          측정 표준 및 검증 분석 시스템 도입, 기술 공동 실증(PoC) 문의를 남겨주시면 24시간 이내에 전문 엔지니어가 직접 회신해 드립니다.
         </p>
       </div>
+    </section>
 
-      <div class="zt-container">
-        <!-- 왼쪽 박스: 수식 및 물리 모델 그래픽 -->
-        <div class="zt-box reveal">
-          <h3 style="font-size:18px; font-weight:700; margin-bottom:12px;">[수식 및 물리 모델 그래픽]</h3>
-          <p style="font-size:13.5px; color:var(--text-dim);">* 마우스 호버 시 각 기호의 풍선 도움말(Tooltip)이 노출됩니다.</p>
-          
-          <div class="formula-card">
-            <div class="formula-display">
-              ZT = (
-              <span class="symbol-hover">S²<span class="tooltip">S: Seebeck Coefficient (제벡 계수)</span></span>
-              · 
-              <span class="symbol-hover">σ<span class="tooltip">σ: Electrical Conductivity (전기 전도도)</span></span>
-              / 
-              <span class="symbol-hover">κ<span class="tooltip">κ: Thermal Conductivity (열전도도)</span></span>
-              ) · 
-              <span class="symbol-hover">T<span class="tooltip">T: Absolute Temperature (절대 온도)</span></span>
-            </div>
-            <div class="formula-hint">ZT = (S² · σ / κ) · T</div>
-          </div>
-
-          <div class="physics-laws">
-            <div class="law-item">
-              <h5>제벡 효과</h5>
-              <p>Seebeck Effect</p>
-            </div>
-            <div class="law-item">
-              <h5>펠티어 효과</h5>
-              <p>Peltier Effect</p>
-            </div>
-            <div class="law-item">
-              <h5>톰슨 효과</h5>
-              <p>Thomson Effect</p>
-            </div>
-          </div>
+    <!-- Contact Form Section -->
+    <section class="section" id="contact-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">Contact Us</div>
+          <h2>기술 분석 의뢰 및 PoC 문의</h2>
         </div>
 
-        <!-- 오른쪽 박스: 기술 해설 및 지표 -->
-        <div class="zt-box reveal">
-          <h3 style="font-size:18px; font-weight:700; margin-bottom:18px;">[기술 해설 및 핵심 지표]</h3>
-          <ul class="bullet-list">
-            <li>
+        <div class="contact-grid reveal">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-success" id="formSuccess" role="status">
               <svg viewBox="0 0 24 24"><use href="#ic-check"/></svg>
-              <span><strong>상반된 물리적 관계 해소:</strong> 제벡 계수(S), 전기 전도도(σ), 열전도도(κ) 간의 트레이드오프 관계를 해소하고 최적 균형점을 포착합니다.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><use href="#ic-check"/></svg>
-              <span><strong>핵심 지표 달성 (ZT &gt; 1.5):</strong> 전기는 원활하게 흐르게 하고 열은 효과적으로 차단해야 진정한 고효율 성능이 발휘됩니다.</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><use href="#ic-check"/></svg>
-              <span><strong>글로벌 적용 기준:</strong> 폐열 회수 시스템 및 정밀 냉각 제어 효율성을 측정하는 절대적 검증 기준을 제시합니다.</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+              <span>문의가 성공적으로 접수되었습니다. 24시간 이내에 전문 엔지니어가 회신해 드리겠습니다.</span>
+            </div>
 
-  <!-- [Section 3: Weighted Mobility Ratio Info] (가중 이동도 비 설명 및 본질적 강점 제안) -->
-  <section class="section section--alt" id="wmr-info">
-    <div class="grain" aria-hidden="true"></div>
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="eyebrow">Section 3: Weighted Mobility Ratio</div>
-        <h2>“현재의 ZT를 넘어, 소재 자체의 '진짜 잠재력'을 드러냅니다”</h2>
-        <p>ZT의 한계(도핑 의존성)를 극복하여 캐리어 농도와 무관하게 소재 본연의 고유 한계를 정량 측정합니다.</p>
-      </div>
+            <fieldset class="field-group">
+              <legend>어떤 도움이 필요하신가요?</legend>
+              <div class="pill-choices">
+                <input type="radio" name="inquiryType" id="q1" value="기술 분석 의뢰" checked>
+                <label for="q1">기술 분석 의뢰</label>
 
-      <!-- 기술 장벽 돌파 프로세스 타임라인 -->
-      <div class="process-timeline reveal">
-        <div class="process-card">
-          <div class="process-num">(1) STEP 01</div>
-          <h4>도핑 한계 배제</h4>
-          <p>어떤 캐리어 농도 조건에서도 도핑 상태에 휘둘리지 않고 소재 고유의 성능 잠재력을 정량화합니다.</p>
-        </div>
+                <input type="radio" name="inquiryType" id="q2" value="PoC 신청">
+                <label for="q2">PoC 신청</label>
 
-        <div class="process-card">
-          <div class="process-num">(2) STEP 02</div>
-          <h4>격자 열전도도 분석</h4>
-          <p>소재 내부 격자(Lattice)의 본질적인 열전달 차단 능력을 정밀하게 분리·추출합니다.</p>
-        </div>
+                <input type="radio" name="inquiryType" id="q3" value="표준 인증 문의">
+                <label for="q3">표준 인증 문의</label>
 
-        <div class="process-card">
-          <div class="process-num">(3) STEP 03</div>
-          <h4>고유 소재 비교</h4>
-          <p>다양한 조성과 임의의 제조 공정을 거친 소재들을 동일 선상에서 객관적으로 비교·평가합니다.</p>
-        </div>
-      </div>
-
-      <div class="banner-quote reveal">
-        “ZT가 완제품의 출력 속도라면, Weighted Mobility Ratio(가중 이동도 비)는 소재의 본질적인 마력(Horsepower)입니다.”
-      </div>
-    </div>
-  </section>
-
-  <!-- [Section 4: Standardization & Service] (당사의 독점 표준 검증 기준 및 프로세스) -->
-  <section class="section" id="standard-service">
-    <div class="container">
-      <div class="section-head center reveal">
-        <div class="eyebrow">Section 4: Standard &amp; Service</div>
-        <h2>“ThermoReli가 제안하는 업계 최초의 '표준 인증 등급' 시스템”</h2>
-        <p>각 카드에 마우스를 올려보세요(Card Flip). 카드가 뒤집히며 상세 수행 절차(Test Procedure)가 표시됩니다.</p>
-      </div>
-
-      <div class="flip-grid reveal">
-        <!-- 카드 1 -->
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <div>
-                <div style="color:var(--cold); margin-bottom:12px;"><svg width="32" height="32" viewBox="0 0 24 24"><use href="#ic-gauge"/></svg></div>
-                <h3>[카드1] 정밀 측정 서비스</h3>
-                <p>- 오차 범위 3% 이내의 다파라미터 동시 측정<br>- 신뢰성 높은 장비 표준화 체계 구축</p>
+                <input type="radio" name="inquiryType" id="q4" value="협력 문의">
+                <label for="q4">협력 문의</label>
               </div>
-              <div class="flip-hint"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#ic-refresh"/></svg> Hover / Flip for procedure</div>
-            </div>
-            <div class="flip-card-back">
-              <div>
-                <h4>Test Procedure (수행 절차)</h4>
-                <ul>
-                  <li>시편 전처리 및 환경 챔버 셋팅</li>
-                  <li>제벡 계수/전기전도도 고온 동시 측정</li>
-                  <li>3차원 열확산율 및 오차 교정 알고리즘 적용</li>
-                </ul>
+            </fieldset>
+
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" for="companyName">회사/기관명 *</label>
+                <input type="text" id="companyName" name="companyName" placeholder="예: (주)소재연구소" required>
               </div>
-              <div style="font-size:12px; color:var(--text-faint);">Standard Code: TS-PROC-01</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 카드 2 -->
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <div>
-                <div style="color:var(--cold); margin-bottom:12px;"><svg width="32" height="32" viewBox="0 0 24 24"><use href="#ic-chip"/></svg></div>
-                <h3>[카드2] 가중 이동도 분석</h3>
-                <p>- 독자적인 이론 모델을 통한 고유 한계값 추정<br>- 도핑 최적화 맞춤 솔루션 제공</p>
+              <div class="field-group">
+                <label class="field-label" for="managerName">담당자 *</label>
+                <input type="text" id="managerName" name="managerName" placeholder="성함 / 직책" required>
               </div>
-              <div class="flip-hint"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#ic-refresh"/></svg> Hover / Flip for procedure</div>
             </div>
-            <div class="flip-card-back">
-              <div>
-                <h4>Test Procedure (수행 절차)</h4>
-                <ul>
-                  <li>단일 밴드/복합 밴드 전자구조 수치 해석</li>
-                  <li>캐리어 농도 독립형 Mobility 산출</li>
-                  <li>소재 한계 성능 시뮬레이션 보고서 작성</li>
-                </ul>
+
+            <div class="two-col">
+              <div class="field-group">
+                <label class="field-label" for="email">이메일 *</label>
+                <input type="email" id="email" name="email" placeholder="name@company.com" required>
               </div>
-              <div style="font-size:12px; color:var(--text-faint);">Standard Code: TS-PROC-02</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 카드 3 -->
-        <div class="flip-card">
-          <div class="flip-card-inner">
-            <div class="flip-card-front">
-              <div>
-                <div style="color:var(--cold); margin-bottom:12px;"><svg width="32" height="32" viewBox="0 0 24 24"><use href="#ic-shield"/></svg></div>
-                <h3>[카드3] 공인 검증 인증서 발행</h3>
-                <p>- 최종 ZT 계수와 가중 이동도 비 등급표 포함<br>- 대외 신뢰도 인증 인장(Digital Seal) 제공</p>
+              <div class="field-group">
+                <label class="field-label" for="phone">연락처</label>
+                <input type="tel" id="phone" name="phone" placeholder="010-0000-0000">
               </div>
-              <div class="flip-hint"><svg viewBox="0 0 24 24" width="14" height="14"><use href="#ic-refresh"/></svg> Hover / Flip for procedure</div>
             </div>
-            <div class="flip-card-back">
-              <div>
-                <h4>Test Procedure (수행 절차)</h4>
-                <ul>
-                  <li>원천 측정 데이터 위변조 검증 (Data Verification)</li>
-                  <li>글로벌 스탠다드 평가 등급(Grade A~S) 부여</li>
-                  <li>공인 기술 검증서 및 씰(Digital Seal) 발급</li>
-                </ul>
+
+            <fieldset class="field-group">
+              <legend>관심 적용 산업</legend>
+              <div class="check-grid">
+                <label class="check-item"><input type="checkbox" name="industry" value="자동차"> 자동차</label>
+                <label class="check-item"><input type="checkbox" name="industry" value="데이터센터"> 데이터센터</label>
+                <label class="check-item"><input type="checkbox" name="industry" value="반도체"> 반도체</label>
+                <label class="check-item"><input type="checkbox" name="industry" value="헬스케어"> 헬스케어</label>
+                <label class="check-item"><input type="checkbox" name="industry" value="기타"> 기타</label>
               </div>
-              <div style="font-size:12px; color:var(--text-faint);">Standard Code: TS-PROC-03</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+            </fieldset>
 
-  <!-- 기존 문제점 & 솔루션 통합 보완 파트 -->
-  <section class="section section--alt">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="eyebrow">Problem &amp; Solution</div>
-        <h2>기존 열전소자 평가의 한계 및 AI 데이터 솔루션</h2>
-      </div>
-
-      <div class="problem-rows reveal">
-        <div class="problem-row">
-          <span class="seg">개별 시험 방식</span><span class="arrow">→</span>
-          <span class="seg">데이터 분산</span><span class="arrow">→</span>
-          <span class="seg">결과 비교 어려움</span>
-        </div>
-        <div class="problem-row">
-          <span class="seg">반복시험 의존</span><span class="arrow">→</span>
-          <span class="seg">수명예측 한계</span><span class="arrow">→</span>
-          <span class="seg">상용화 지연</span>
-        </div>
-      </div>
-
-      <div class="timeline reveal" style="margin-top:40px;">
-        <div class="tl-step" data-step="01">
-          <h4>시험 / 센서 데이터 수집</h4>
-          <p>열전소자의 시험 결과와 정밀 센서 데이터를 실시간으로 수집합니다.</p>
-        </div>
-        <div class="tl-step" data-step="02">
-          <h4>AI 수명 예측 &amp; 이상 탐지</h4>
-          <p>열화 데이터를 학습해 잔여 수명을 예측하고 이상 징후를 조기에 감지합니다.</p>
-        </div>
-        <div class="tl-step" data-step="03">
-          <h4>표준 적합성 및 인증 대응</h4>
-          <p>분석 결과를 글로벌 검증 표준 인증서 발급으로 최종 연결합니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 산업 적용 분야 -->
-  <section class="section" id="industry">
-    <div class="container">
-      <div class="section-head center reveal">
-        <div class="eyebrow">Industry Applications</div>
-        <h2>산업별 적용</h2>
-        <p>자동차, 데이터센터, 반도체부터 산업설비까지 주요 적용 분야를 확충합니다.</p>
-      </div>
-
-      <div class="grid-6 reveal">
-        <article class="industry-card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-car"/></svg></div>
-          <h4>자동차</h4>
-          <p>EV · 폐열 회수 · 열관리</p>
-        </article>
-        <article class="industry-card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-server"/></svg></div>
-          <h4>데이터센터</h4>
-          <p>AI 서버 · GPU · 고집적 열관리</p>
-        </article>
-        <article class="industry-card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-chip"/></svg></div>
-          <h4>반도체</h4>
-          <p>정밀 온도 제어 · 패키지</p>
-        </article>
-        <article class="industry-card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-heart"/></svg></div>
-          <h4>헬스케어</h4>
-          <p>의료기기 · 정밀 온도제어</p>
-        </article>
-        <article class="industry-card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-watch"/></svg></div>
-          <h4>웨어러블</h4>
-          <p>체열 발전 · 자가발전 · IoT</p>
-        </article>
-        <article class="industry-card">
-          <div class="card-icon"><svg viewBox="0 0 24 24"><use href="#ic-factory"/></svg></div>
-          <h4>산업설비</h4>
-          <p>산업 폐열</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- [Section 5: Call To Action (CTA)] (검증 프로세스 참여 유도) -->
-  <section class="section cta-band">
-    <div class="container">
-      <div class="eyebrow reveal">Section 5: Call To Action</div>
-      <h2 class="reveal">“귀사의 열전 소자, 글로벌 스탠다드로 입증받을 준비가 되셨습니까?”</h2>
-      <p class="reveal">
-        측정 표준 및 검증 분석 시스템 도입, 기술 공동 실증(PoC) 문의를 남겨주시면 24시간 이내에 전문 엔지니어가 직접 회신해 드립니다.
-      </p>
-      <div class="hero-ctas reveal">
-        <!-- 버튼C: 지금 바로 기술 분석 의뢰하기 -->
-        <a href="#contact" class="btn btn-primary" data-inquiry="기술 분석 의뢰">
-          버튼C: 지금 바로 기술 분석 의뢰하기
-          <svg viewBox="0 0 24 24"><use href="#ic-arrow"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- [Section 5 Linked Contact Form] -->
-  <section class="section" id="contact">
-    <div class="container">
-      <div class="section-head reveal">
-        <div class="eyebrow">Contact Us</div>
-        <h2>기술 분석 의뢰 및 PoC 문의</h2>
-      </div>
-
-      <div class="contact-grid reveal">
-        <form class="contact-form" id="contactForm" novalidate>
-          <div class="form-success" id="formSuccess" role="status">
-            <svg viewBox="0 0 24 24"><use href="#ic-check"/></svg>
-            <span>문의가 성공적으로 접수되었습니다. 24시간 이내에 전문 엔지니어가 회신해 드리겠습니다.</span>
-          </div>
-
-          <fieldset class="field-group">
-            <legend>어떤 도움이 필요하신가요?</legend>
-            <div class="pill-choices">
-              <input type="radio" name="inquiryType" id="q1" value="기술 분석 의뢰" checked>
-              <label for="q1">기술 분석 의뢰</label>
-
-              <input type="radio" name="inquiryType" id="q2" value="PoC 신청">
-              <label for="q2">PoC 신청</label>
-
-              <input type="radio" name="inquiryType" id="q3" value="표준 인증 문의">
-              <label for="q3">표준 인증 문의</label>
-
-              <input type="radio" name="inquiryType" id="q4" value="협력 문의">
-              <label for="q4">협력 문의</label>
-            </div>
-          </fieldset>
-
-          <div class="two-col">
             <div class="field-group">
-              <label class="field-label" for="companyName">회사/기관명 *</label>
-              <input type="text" id="companyName" name="companyName" placeholder="예: (주)소재연구소" required>
+              <label class="field-label" for="message">문의 내용 *</label>
+              <textarea id="message" name="message" placeholder="소재 종류, 측정 조건, PoC 요구사항 등을 적어주세요." required></textarea>
             </div>
-            <div class="field-group">
-              <label class="field-label" for="managerName">담당자 *</label>
-              <input type="text" id="managerName" name="managerName" placeholder="성함 / 직책" required>
-            </div>
-          </div>
 
-          <div class="two-col">
-            <div class="field-group">
-              <label class="field-label" for="email">이메일 *</label>
-              <input type="email" id="email" name="email" placeholder="name@company.com" required>
-            </div>
-            <div class="field-group">
-              <label class="field-label" for="phone">연락처</label>
-              <input type="tel" id="phone" name="phone" placeholder="010-0000-0000">
-            </div>
-          </div>
+            <button type="submit" class="btn btn-primary btn-block">문의 제출하기</button>
+            <p class="form-note">제출하신 정보는 문의 응대 및 기술 상담 목적으로만 사용됩니다.</p>
+          </form>
 
-          <fieldset class="field-group">
-            <legend>관심 적용 산업</legend>
-            <div class="check-grid">
-              <label class="check-item"><input type="checkbox" name="industry" value="자동차"> 자동차</label>
-              <label class="check-item"><input type="checkbox" name="industry" value="데이터센터"> 데이터센터</label>
-              <label class="check-item"><input type="checkbox" name="industry" value="반도체"> 반도체</label>
-              <label class="check-item"><input type="checkbox" name="industry" value="헬스케어"> 헬스케어</label>
-              <label class="check-item"><input type="checkbox" name="industry" value="기타"> 기타</label>
+          <aside class="contact-side">
+            <div class="contact-info-card">
+              <h3>Contact Information</h3>
+              <div class="info-row">
+                <svg viewBox="0 0 24 24"><use href="#ic-mail"/></svg>
+                <div><span class="k">이메일</span><span class="v">KKK.ThermoReli.com</span></div>
+              </div>
+              <div class="info-row">
+                <svg viewBox="0 0 24 24"><use href="#ic-phone"/></svg>
+                <div><span class="k">전화</span><span class="v">010-1234-5678</span></div>
+              </div>
+              <div class="info-row">
+                <svg viewBox="0 0 24 24"><use href="#ic-pin"/></svg>
+                <div><span class="k">주소</span><span class="v">서울특별시 동대문구 전농동 694</span></div>
+              </div>
+              <div class="info-row">
+                <svg viewBox="0 0 24 24"><use href="#ic-clock"/></svg>
+                <div><span class="k">운영시간</span><span class="v">9:00 - 18:00</span></div>
+              </div>
             </div>
-          </fieldset>
-
-          <div class="field-group">
-            <label class="field-label" for="message">문의 내용 *</label>
-            <textarea id="message" name="message" placeholder="소재 종류, 측정 조건, PoC 요구사항 등을 적어주세요." required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary btn-block">문의 제출하기</button>
-          <p class="form-note">제출하신 정보는 문의 응대 및 기술 상담 목적으로만 사용됩니다.</p>
-        </form>
-
-        <aside class="contact-side">
-          <div class="contact-info-card">
-            <h3>Contact Information</h3>
-            <div class="info-row">
-              <svg viewBox="0 0 24 24"><use href="#ic-mail"/></svg>
-              <div><span class="k">이메일</span><span class="v">KKK.ThermoReli.com</span></div>
-            </div>
-            <div class="info-row">
-              <svg viewBox="0 0 24 24"><use href="#ic-phone"/></svg>
-              <div><span class="k">전화</span><span class="v">010-1234-5678</span></div>
-            </div>
-            <div class="info-row">
-              <svg viewBox="0 0 24 24"><use href="#ic-pin"/></svg>
-              <div><span class="k">주소</span><span class="v">서울특별시 동대문구 전농동 694</span></div>
-            </div>
-            <div class="info-row">
-              <svg viewBox="0 0 24 24"><use href="#ic-clock"/></svg>
-              <div><span class="k">운영시간</span><span class="v">9:00 - 18:00</span></div>
-            </div>
-          </div>
-        </aside>
+          </aside>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+  </div>
 
 </main>
 
-<!-- [Footer] (하단 정보 영역) -->
+<!-- [Footer] -->
 <footer class="site-footer">
   <div class="container">
     <div class="footer-top">
       <div>
-        <a href="#top" class="brand" style="margin-bottom:10px;">
+        <a href="javascript:switchPage('home')" class="brand" style="margin-bottom:10px;">
           <span class="brand-mark" aria-hidden="true"></span>(주)ThermoReli
         </a>
         <p style="font-size:13.5px; color:var(--text-dim);">
@@ -1523,6 +1585,38 @@ textarea{ min-height:120px; resize:vertical; }
 </footer>
 
 <script>
+/* Page Switcher */
+function switchPage(pageId) {
+  document.querySelectorAll('.page-content').forEach(function(el) {
+    el.classList.remove('active');
+  });
+  document.querySelectorAll('.page-tab').forEach(function(el) {
+    el.classList.remove('active');
+  });
+
+  var targetContent = document.getElementById(pageId);
+  if(targetContent) {
+    targetContent.classList.add('active');
+  }
+
+  var tabIndex = 0;
+  if(pageId === 'parameter') tabIndex = 1;
+  else if(pageId === 'contact') tabIndex = 2;
+
+  var tabs = document.querySelectorAll('.page-tab');
+  if(tabs[tabIndex]) {
+    tabs[tabIndex].classList.add('active');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // Re-trigger scroll reveal for newly visible section
+  setTimeout(function() {
+    var revealEls = targetContent ? targetContent.querySelectorAll('.reveal') : [];
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }, 100);
+}
+
 (function(){
   "use strict";
 
@@ -1549,13 +1643,17 @@ textarea{ min-height:120px; resize:vertical; }
     drawer.classList.add('is-open');
     navToggle.setAttribute('aria-expanded', 'true');
   }
-  navToggle.addEventListener('click', function(){
-    var expanded = navToggle.getAttribute('aria-expanded') === 'true';
-    if (expanded) closeDrawer(); else openDrawer();
-  });
-  drawer.querySelectorAll('a').forEach(function(a){
-    a.addEventListener('click', closeDrawer);
-  });
+  if(navToggle) {
+    navToggle.addEventListener('click', function(){
+      var expanded = navToggle.getAttribute('aria-expanded') === 'true';
+      if (expanded) closeDrawer(); else openDrawer();
+    });
+  }
+  if(drawer) {
+    drawer.querySelectorAll('button, a').forEach(function(el){
+      el.addEventListener('click', closeDrawer);
+    });
+  }
 
   /* -------- CTA Preset Inquiry -------- */
   document.querySelectorAll('[data-inquiry]').forEach(function(el){
@@ -1590,36 +1688,38 @@ textarea{ min-height:120px; resize:vertical; }
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
   }
 
-  form.addEventListener('submit', function(e){
-    e.preventDefault();
+  if(form) {
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
 
-    var requiredFields = form.querySelectorAll('[required]');
-    var firstInvalid = null;
+      var requiredFields = form.querySelectorAll('[required]');
+      var firstInvalid = null;
 
-    requiredFields.forEach(function(field){
-      var invalid = !field.value.trim();
-      if (field.type === 'email' && field.value.trim() && !isValidEmail(field.value.trim())) {
-        invalid = true;
+      requiredFields.forEach(function(field){
+        var invalid = !field.value.trim();
+        if (field.type === 'email' && field.value.trim() && !isValidEmail(field.value.trim())) {
+          invalid = true;
+        }
+        field.style.borderColor = invalid ? 'var(--hot)' : '';
+        if (invalid && !firstInvalid) firstInvalid = field;
+      });
+
+      if (firstInvalid){
+        firstInvalid.focus();
+        return;
       }
-      field.style.borderColor = invalid ? 'var(--hot)' : '';
-      if (invalid && !firstInvalid) firstInvalid = field;
+
+      success.classList.add('is-visible');
+      form.reset();
+      document.getElementById('q1').checked = true;
+
+      success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+
+      window.setTimeout(function(){
+        success.classList.remove('is-visible');
+      }, 6000);
     });
-
-    if (firstInvalid){
-      firstInvalid.focus();
-      return;
-    }
-
-    success.classList.add('is-visible');
-    form.reset();
-    document.getElementById('q1').checked = true;
-
-    success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
-
-    window.setTimeout(function(){
-      success.classList.remove('is-visible');
-    }, 6000);
-  });
+  }
 
 })();
 </script>
